@@ -1,0 +1,2044 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Giải Mã Tâm Lý & Giáo Dục Học</title>
+  <!-- Tải Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Tải Font Inter & Plus Jakarta Sans từ Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <!-- Cấu hình Tailwind cho bảng màu học thuật hiện đại và font chữ -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'Inter', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              50: '#eef2ff',
+              100: '#e0e7ff',
+              200: '#c7d2fe',
+              500: '#6366f1',
+              600: '#4f46e5',
+              700: '#4338ca',
+              800: '#3730a3',
+              900: '#312e81',
+            },
+            accent: {
+              50: '#f0fdfa',
+              100: '#ccfbf1',
+              500: '#14b8a6',
+              600: '#0d9488',
+            }
+          },
+          boxShadow: {
+            'card': '0 10px 30px -10px rgba(30, 41, 59, 0.08), 0 4px 12px -4px rgba(30, 41, 59, 0.04)',
+            'float': '0 20px 40px -15px rgba(79, 70, 229, 0.16)',
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    /* Hiệu ứng mượt mà cho thẻ câu hỏi và thanh trạng thái */
+    @keyframes fadeSlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(12px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    .animate-fade-up {
+      animation: fadeSlideUp 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    @keyframes pulsePop {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.04); }
+      100% { transform: scale(1); }
+    }
+    .animate-pop {
+      animation: pulsePop 0.24s ease-out;
+    }
+
+    /* Tùy chỉnh thanh cuộn nhẹ nhàng */
+    ::-webkit-scrollbar {
+      width: 7px;
+      height: 7px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #f1f5f9;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #94a3b8;
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-gradient-to-br from-slate-50 via-indigo-50/40 to-teal-50/30 text-slate-800 antialiased selection:bg-brand-600 selection:text-white">
+  <!-- Vùng ứng dụng chính -->
+  <div id="app" class="min-h-screen flex flex-col"></div>
+
+  <!-- Thông báo nổi (Toast) thay thế alert() -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <script>
+    /**
+     * =========================================================================
+     * DỮ LIỆU ĐẦY ĐỦ 45 CÂU HỎI TRẮC NGHIỆM TÂM LÝ HỌC & GIÁO DỤC HỌC
+     * Nguồn: Bo_45_Cau_Hoi_Trac_Nghiem_Tam_Ly_Hoc_v2.docx
+     * =========================================================================
+     */
+    const QUESTIONS_DATA = [
+      {
+        id: 1,
+        question: "Căn cứ vào thời gian tồn tại và vị trí tương đối trong nhân cách, hiện tượng tâm lí được chia thành những loại nào?",
+        options: {
+          a: "Cảm giác, tri giác và tư duy.",
+          b: "Nhận thức cảm tính, nhận thức lí tính và ý chí.",
+          c: "Ý thức, vô thức và tự ý thức.",
+          d: "Quá trình tâm lí, trạng thái tâm lí và thuộc tính tâm lí."
+        },
+        answer: "d",
+        explanation: "Dựa trên thời gian tồn tại và vị trí tương đối trong nhân cách, hiện tượng tâm lí chia thành 3 nhóm theo độ bền vững tăng dần: Quá trình tâm lí, Trạng thái tâm lí và Thuộc tính tâm lí."
+      },
+      {
+        id: 2,
+        question: "Để giúp học sinh hình thành khái niệm khoa học chuẩn xác, giáo viên cần tổ chức cho các em thực hiện tốt các thao tác tư duy nào?",
+        options: {
+          a: "Tăng cường các hình thức tưởng tượng tích cực, mơ mộng và liên tưởng ngẫu nhiên.",
+          b: "Phân tích, tổng hợp, trừu tượng hóa và khái quát hóa những thuộc tính bản chất của đối tượng.",
+          c: "Ghi nhớ máy móc các định nghĩa trong sách giáo khoa và thuộc lòng các bài giải mẫu.",
+          d: "Quan sát các biểu tượng bên ngoài của sự vật hiện tượng mà không cần so sánh hay tổng hợp thông tin."
+        },
+        answer: "b",
+        explanation: "Hình thành khái niệm khoa học đòi hỏi phải gạt bỏ dấu hiệu bề ngoài, giữ lại dấu hiệu bản chất thông qua phân tích, tổng hợp, trừu tượng hóa và khái quát hóa."
+      },
+      {
+        id: 3,
+        question: "Xuất phát từ đặc điểm tính chủ thể của tâm lí người, nhà giáo dục cần tuân thủ yêu cầu nào trong quá trình giảng dạy?",
+        options: {
+          a: "Các đặc điểm tâm sinh lí cá biệt của cá nhân là không quan trọng.",
+          b: "Đánh giá học sinh qua điểm số học thuộc lòng.",
+          c: "Áp dụng nguyên tắc sát đối tượng, tôn trọng học sinh.",
+          d: "Áp dụng một phương pháp chung cho mọi học sinh."
+        },
+        answer: "c",
+        explanation: "Tâm lí người mang tính chủ thể nên cùng một tác động giáo dục nhưng mỗi học sinh có phản ứng khác nhau; nhà giáo dục cần hiểu rõ từng cá nhân và tôn trọng sự khác biệt."
+      },
+      {
+        id: 4,
+        question: "Một học sinh lớp 7 có chiều cao tăng vọt nhưng thường xuyên lóng ngóng, hay làm rơi vỡ đồ dùng học tập và dễ mệt mỏi khi lao động nặng. Hiện tượng này được giải thích bởi đặc điểm sinh lý nào?",
+        options: {
+          a: "Tuyến sinh dục ngừng hoạt động tạm thời gây ra sự rối loạn chức năng điều khiển của tiểu não.",
+          b: "Quá trình ức chế trên vỏ não diễn ra quá mạnh làm kìm hãm sự phối hợp vận động của các chi.",
+          c: "Sự cốt hóa hoàn toàn của hệ xương khiến cơ thể mất đi tính linh hoạt trong các thao tác vận động.",
+          d: "Hệ xương phát triển nhanh nhưng không cân đối với hệ cơ và hệ tim mạch phát triển chậm hơn."
+        },
+        answer: "d",
+        explanation: "Ở đầu tuổi thiếu niên (lớp 7), xương dài ra nhanh làm thay đổi tỉ lệ cơ thể trong khi hệ cơ và hệ tim mạch phát triển chậm hơn, gây vụng về vận động và mau mệt."
+      },
+      {
+        id: 5,
+        question: "Cấu trúc tâm lí của tính cách bao gồm hệ thống nào dưới đây?",
+        options: {
+          a: "Hệ thống cường độ, nhịp độ của các hoạt động tâm lý và sắc thái hành vi bẩm sinh của cá nhân.",
+          b: "Hệ thống thái độ đối với hiện thực và hệ thống hành vi, cử chỉ, cách nói năng tương ứng.",
+          c: "Hệ thống các phản xạ không điều kiện và có điều kiện bẩm sinh.",
+          d: "Hệ thống tốc độ thần kinh hưng phấn và ức chế ở hệ thần kinh trung ương."
+        },
+        answer: "b",
+        explanation: "Tính cách là sự thống nhất giữa hệ thống thái độ đối với hiện thực và hệ thống hành vi, cử chỉ, cách nói năng tương ứng."
+      },
+      {
+        id: 6,
+        question: "Luận điểm nào sau đây phản ánh đúng quan điểm của Thuyết hội tụ hai yếu tố về sự phát triển tâm lý trẻ em?",
+        options: {
+          a: "Giáo dục giữ vai trò chủ đạo, định hướng và dẫn dắt sự phát triển của cả di truyền lẫn môi trường.",
+          b: "Hoạt động tích cực của cá nhân là yếu tố quyết định trực tiếp sự hình thành các thuộc tính tâm lý.",
+          c: "Di truyền giữ vai trò chủ yếu, còn môi trường là điều kiện biến yếu tố có sẵn thành hiện thực.",
+          d: "Môi trường quyết định trực tiếp nhân cách, còn di truyền chỉ đóng vai trò là chất xúc tác phụ trợ."
+        },
+        answer: "c",
+        explanation: "Thuyết hội tụ hai yếu tố (W. Stern) xem di truyền giữ vai trò quyết định chủ yếu, còn môi trường chỉ là điều kiện hiện thực hóa các yếu tố có sẵn."
+      },
+      {
+        id: 7,
+        question: "Để xây dựng uy tín chân chính trước học sinh và phụ huynh, người giáo viên trẻ cần tập trung rèn luyện nhóm yếu tố nào sau đây?",
+        options: {
+          a: "Chỉ tập trung nâng cao trình độ chuyên môn sâu mà không cần quan tâm đến đời sống tình cảm của học sinh.",
+          b: "Sử dụng biện pháp trấn áp nghiêm khắc để học sinh luôn nể sợ và tuyệt đối phục tùng mọi mệnh lệnh.",
+          c: "Tận tụy với nghề, đối xử công bằng, không ngừng trau dồi chuyên môn và giữ tác phong mô phạm.",
+          d: "Tạo mối quan hệ thân mật, xuề xòa như bạn bè cùng trang lứa để xóa nhòa khoảng cách thầy trò."
+        },
+        answer: "c",
+        explanation: "Uy tín chân chính của giáo viên hình thành từ sự thống nhất giữa năng lực chuyên môn vững vàng và phẩm chất nhân cách mẫu mực."
+      },
+      {
+        id: 8,
+        question: "Để rèn luyện và phát triển tư duy khoa học cho học sinh THCS trong quá trình dạy học, giáo viên cần ưu tiên thực hiện biện pháp sư phạm nào?",
+        options: {
+          a: "Giảm bớt các bài tập đòi hỏi phân tích phức tạp để tránh gây căng thẳng cho hệ thần kinh của các em.",
+          b: "Khuyến khích học sinh lập luận, tự chứng minh vấn đề và vận dụng tri thức giải quyết tình huống mới.",
+          c: "Yêu cầu học sinh học thuộc lòng nguyên văn các định nghĩa trong sách giáo khoa để đảm bảo tính chính xác.",
+          d: "Chỉ sử dụng các phương tiện trực quan sinh động vì tư duy của thiếu niên chưa có khả năng khái quát hóa."
+        },
+        answer: "b",
+        explanation: "Học sinh THCS có tư duy trừu tượng – logic phát triển mạnh, thích lập luận độc lập nên cần được rèn luyện qua phân tích, chứng minh và giải quyết vấn đề."
+      },
+      {
+        id: 9,
+        question: "Hiện tượng tâm lý dưới ngưỡng ý thức phản ánh trạng thái nội tại luôn ở tư thế sẵn sàng đón nhận, tiếp nhận một tác động nhất định, qua đó định hướng và ảnh hưởng trực tiếp đến tính linh hoạt cũng như tính ổn định của hoạt động gọi là gì?",
+        options: {
+          a: "Bản năng.",
+          b: "Tâm thế.",
+          c: "Kỹ xảo.",
+          d: "Thói quen."
+        },
+        answer: "b",
+        explanation: "Tâm thế (D.N. Uznadze) là trạng thái tâm lý tiềm ẩn dưới ngưỡng ý thức, biểu hiện sự sẵn sàng của chủ thể hướng tới một đối tượng hoặc phương thức hành động."
+      },
+      {
+        id: 10,
+        question: "Các nhà kỹ thuật thiết kế máy bay dựa trên mô phỏng hình dáng và cơ chế bay của các loài chim. Đây là ứng dụng cách sáng tạo nào trong tưởng tượng?",
+        options: {
+          a: "Chắp ghép.",
+          b: "Nhấn mạnh.",
+          c: "Thay đổi kích thước.",
+          d: "Loại suy."
+        },
+        answer: "d",
+        explanation: "Loại suy (tương tự hóa) là cách tạo ra hình ảnh mới dựa trên sự mô phỏng, bắt chước cấu tạo hoặc nguyên lý hoạt động có thật trong tự nhiên."
+      },
+      {
+        id: 11,
+        question: "Một học sinh rất chăm chỉ học tập nhưng luôn rơi vào trạng thái lo âu, căng thẳng tột độ trước mỗi kỳ thi vì sợ không đạt được danh hiệu học sinh giỏi để làm hài lòng cha mẹ. Hiện tượng này phản ánh điều gì?",
+        options: {
+          a: "Học sinh bị chi phối bởi động cơ quan hệ xã hội nên chứa đựng xung đột nội tâm và căng thẳng tâm lý.",
+          b: "Hoạt động học tập của học sinh đang diễn ra theo phương thức học ngẫu nhiên trong đời sống.",
+          c: "Học sinh đang được thúc đẩy bởi động cơ hoàn thiện tri thức nên có tinh thần trách nhiệm rất cao.",
+          d: "Học sinh thiếu năng lực tư duy logic nên không thể tự tin vào kết quả học tập của bản thân mình."
+        },
+        answer: "a",
+        explanation: "Học vì danh hiệu, điểm số để làm hài lòng cha mẹ thuộc động cơ quan hệ xã hội (bên ngoài), dễ tạo áp lực, xung đột nội tâm và lo âu."
+      },
+      {
+        id: 12,
+        question: "Một học sinh lớp 11 thường xuyên có thái độ tự cao, coi thường bạn bè xung quanh, nhưng đôi khi lại rơi vào trạng thái tự ti, phê phán gay gắt những khuyết điểm nhỏ của bản thân. Đặc điểm tự ý thức nào của học sinh THPT giải thích hiện tượng này?",
+        options: {
+          a: "Học sinh THPT hoàn toàn phụ thuộc vào nhận xét của người khác nên không có tiêu chuẩn tự đánh giá.",
+          b: "Sự phát triển tự ý thức ở lứa tuổi này diễn ra thụ động, thiếu tính độc lập trong phân tích bản thân.",
+          c: "Học sinh THPT thường có xu hướng cường điệu hóa khi tự đánh giá ưu điểm hoặc nhược điểm của mình.",
+          d: "Khả năng tự ý thức của học sinh THPT mới chỉ dừng lại ở việc nhận thức hình ảnh thể chất bên ngoài."
+        },
+        answer: "c",
+        explanation: "Tự ý thức của học sinh THPT phát triển mạnh nhưng dễ mang tính cực đoan, thổi phồng ưu điểm (tự cao) hoặc phóng đại khuyết điểm (tự ti)."
+      },
+      {
+        id: 13,
+        question: "Nhà sư phạm Đức Đictécvec từng nhận xét: \"Người thầy giáo tồi là người thầy giáo mang chân lý đến sẵn; còn người thầy giáo giỏi là người biết dạy học sinh đi tìm chân lý\". Nhận xét này nhấn mạnh đặc điểm nào của lao động sư phạm?",
+        options: {
+          a: "Tính nghiêm túc không cho phép tạo ra thứ phẩm trong giáo dục.",
+          b: "Tính khoa học và chính xác tuyệt đối của tri thức truyền đạt.",
+          c: "Tính sáng tạo cao trong việc tổ chức hoạt động nhận thức cho học sinh.",
+          d: "Tính kế tục và luận chứng chặt chẽ trong ngôn ngữ giảng dạy."
+        },
+        answer: "c",
+        explanation: "Lao động sư phạm đòi hỏi tính sáng tạo cao trong việc thiết kế tình huống, tổ chức và dẫn dắt học sinh tự lực chiếm lĩnh tri thức."
+      },
+      {
+        id: 14,
+        question: "Sự quên diễn ra theo quy luật nào?",
+        options: {
+          a: "Tốc độ quên không đều, chỉ quên vào thời điểm đêm tối khi ngủ.",
+          b: "Tốc độ quên không đều: ban đầu không quên, sau một thời gian dài mới bắt đầu quên nhanh.",
+          c: "Tốc độ quên không đều: lúc đầu quên rất nhanh và nhiều, sau đó tốc độ quên giảm dần.",
+          d: "Tốc độ quên diễn ra đều đặn theo từng giờ, tốc độ quên ở những người khác nhau là giống nhau."
+        },
+        answer: "c",
+        explanation: "Theo đường cong quên của Ebbinghaus, tốc độ quên không đều: ngay sau khi ghi nhớ quên rất nhanh và nhiều, về sau tốc độ quên giảm dần."
+      },
+      {
+        id: 15,
+        question: "Nét chủ yếu và mang tính quyết định nhất trong sự phát triển nhân cách của lứa tuổi học sinh THPT (đầu tuổi thanh niên) là gì?",
+        options: {
+          a: "Sự nảy sinh cảm giác mình đã là người lớn và xu hướng chống đối người lớn.",
+          b: "Sự hình thành thế giới quan hoàn chỉnh với tư cách một hệ thống quan điểm riêng.",
+          c: "Sự chuyển biến hoạt động nhận thức từ tính không chủ định sang tính có chủ định.",
+          d: "Sự phát triển mạnh mẽ nhưng mất cân đối giữa hệ xương và hệ cơ bắp trong cơ thể."
+        },
+        answer: "b",
+        explanation: "Sự hình thành thế giới quan khoa học hoàn chỉnh là nét cấu tạo tâm lý mới trung tâm và quyết định nhất trong nhân cách học sinh THPT."
+      },
+      {
+        id: 16,
+        question: "Để khơi dậy động cơ hoàn thiện tri thức cho học sinh trong dạy học, giáo viên nên áp dụng biện pháp sư phạm nào sau đây?",
+        options: {
+          a: "Nhấn mạnh trách nhiệm phải đạt điểm cao để làm đẹp lòng cha mẹ và giữ vững danh dự của gia đình.",
+          b: "Áp dụng chế độ thưởng vật chất và trừ điểm thi đua nghiêm ngặt đối với mọi bài kiểm tra trên lớp.",
+          c: "Tổ chức các nhiệm vụ học tập mang tính khám phá, gắn với thực tiễn để kích thích hứng thú nhận thức.",
+          d: "Công khai bảng xếp hạng điểm số hàng tuần để tạo áp lực cạnh tranh giữa các thành viên trong lớp."
+        },
+        answer: "c",
+        explanation: "Động cơ hoàn thiện tri thức bắt nguồn từ nhu cầu hiểu biết và hứng thú nội tại đối với nội dung tri thức và hoạt động khám phá."
+      },
+      {
+        id: 17,
+        question: "Tổ hợp những thuộc tính tâm lý độc đáo của cá nhân phù hợp với yêu cầu của một hoạt động nhất định và đảm bảo cho hoạt động đó đạt kết quả được gọi là gì?",
+        options: {
+          a: "Năng khiếu.",
+          b: "Thiên tài.",
+          c: "Tài năng.",
+          d: "Năng lực."
+        },
+        answer: "d",
+        explanation: "Đây là định nghĩa chuẩn của Năng lực trong tâm lý học đại cương."
+      },
+      {
+        id: 18,
+        question: "Hiện tượng người mẹ vừa giận vừa thương khi con mắc lỗi thể hiện quy luật nào của tình cảm?",
+        options: {
+          a: "Quy luật pha trộn.",
+          b: "Quy luật di chuyển.",
+          c: "Quy luật thích ứng.",
+          d: "Quy luật lây lan."
+        },
+        answer: "a",
+        explanation: "Quy luật pha trộn cho phép hai tình cảm đối cực nhau (giận và thương) cùng tồn tại đồng thời ở một chủ thể đối với cùng một đối tượng."
+      },
+      {
+        id: 19,
+        question: "Trạng thái cảm xúc có cường độ rất mạnh, xảy ra trong thời gian ngắn và làm con người không làm chủ được bản thân gọi là gì?",
+        options: {
+          a: "Xúc động.",
+          b: "Tình cảm.",
+          c: "Stress.",
+          d: "Tâm trạng."
+        },
+        answer: "a",
+        explanation: "Xúc động là dạng xúc cảm có cường độ rất mạnh, diễn ra trong thời gian ngắn, khiến con người mất khả năng tự chủ tạm thời."
+      },
+      {
+        id: 20,
+        question: "Thao tác tư duy nào dùng trí óc để gạt bỏ những mặt, thuộc tính thứ yếu và chỉ giữ lại thuộc tính bản chất?",
+        options: {
+          a: "Phân tích.",
+          b: "So sánh.",
+          c: "Khái quát hóa.",
+          d: "Trừu tượng hóa."
+        },
+        answer: "d",
+        explanation: "Trừu tượng hóa là thao tác tách bỏ các thuộc tính thứ yếu, không cần thiết để chỉ giữ lại thuộc tính bản chất phục vụ cho tư duy."
+      },
+      {
+        id: 21,
+        question: "Theo quan điểm sư phạm, loại động cơ học tập nào được đánh giá là tối ưu và không chứa đựng xung đột nội tâm?",
+        options: {
+          a: "Động cơ hoàn thiện tri thức xuất phát từ lòng khao khát mở rộng hiểu biết và say mê nhiệm vụ học tập.",
+          b: "Động cơ hiếu danh nhằm khẳng định vị thế vượt trội và sự khâm phục của bạn bè cùng trang lứa.",
+          c: "Động cơ quan hệ xã hội xuất phát từ mong muốn nhận được phần thưởng hoặc lời khen từ cha mẹ.",
+          d: "Động cơ tránh né hình phạt và áp lực thi đua từ quy định kỷ luật của nhà trường và tập thể lớp."
+        },
+        answer: "a",
+        explanation: "Động cơ hoàn thiện tri thức gắn trực tiếp với mục đích chiếm lĩnh tri thức nên mang tính tự giác cao và không gây xung đột nội tâm."
+      },
+      {
+        id: 22,
+        question: "Thái độ đặc biệt của cá nhân đối với đối tượng vừa có ý nghĩa đối với cuộc sống vừa có khả năng mang lại khoái cảm gọi là gì?",
+        options: {
+          a: "Thế giới quan.",
+          b: "Nhu cầu.",
+          c: "Lí tưởng.",
+          d: "Hứng thú."
+        },
+        answer: "d",
+        explanation: "Định nghĩa chuẩn của Hứng thú trong cấu trúc xu hướng nhân cách."
+      },
+      {
+        id: 23,
+        question: "Một học sinh rất thích học môn Toán, thường xuyên chủ động tìm kiếm các bài toán khó để giải và luôn cảm thấy sung sướng, hào hứng mỗi khi tìm ra đáp án. Yếu tố thuộc xu hướng nhân cách nào đóng vai trò chính trong hành vi của học sinh này?",
+        options: {
+          a: "Lý tưởng sống.",
+          b: "Thế giới quan.",
+          c: "Hứng thú.",
+          d: "Nhu cầu vật chất."
+        },
+        answer: "c",
+        explanation: "Sự yêu thích, chủ động tìm tòi và cảm giác hào hứng, sung sướng khi giải toán thể hiện rõ nét hứng thú nhận thức."
+      },
+      {
+        id: 24,
+        question: "Tư duy chỉ nảy sinh khi con người gặp phải hoàn cảnh nào?",
+        options: {
+          a: "Tình huống (hoàn cảnh) có vấn đề.",
+          b: "Khi con người thực hiện các hoạt động quen thuộc, lặp đi lặp lại theo thói quen hằng ngày.",
+          c: "Khi xuất hiện các kích thích mới lạ tác động trực tiếp vượt qua ngưỡng cảm giác.",
+          d: "Hoàn cảnh đòi hỏi phải tái hiện lại các kinh nghiệm, biểu tượng cũ đã được lưu giữ trong trí nhớ."
+        },
+        answer: "a",
+        explanation: "Tư duy chỉ nảy sinh khi xuất hiện tình huống có vấn đề — hoàn cảnh chứa mâu thuẫn mà vốn kinh nghiệm cũ không giải quyết ngay được."
+      },
+      {
+        id: 25,
+        question: "Quá trình tác động qua lại giữa các hệ thống làm để lại dấu vết ở cả hệ thống tác động và hệ thống chịu tác động được gọi là gì?",
+        options: {
+          a: "Phản ánh.",
+          b: "Tư duy.",
+          c: "Cảm giác.",
+          d: "Tri giác."
+        },
+        answer: "a",
+        explanation: "Phản ánh là thuộc tính chung của vật chất, biểu hiện ở sự tác động qua lại giữa các hệ thống và để lại dấu vết ở cả hai phía."
+      },
+      {
+        id: 26,
+        question: "Kiểu khí chất nào có đặc điểm trầm tĩnh, nhẫn nại, làm việc chắc chắn, khó thích nghi ngay với môi trường mới?",
+        options: {
+          a: "Bình thản.",
+          b: "Nóng nảy.",
+          c: "Ưu tư.",
+          d: "Hăng hái."
+        },
+        answer: "a",
+        explanation: "Người khí chất bình thản (kiểu thần kinh mạnh, cân bằng, không linh hoạt) thường trầm tĩnh, kiên trì, chắc chắn nhưng thích nghi chậm."
+      },
+      {
+        id: 27,
+        question: "Một giáo viên có kiến thức chuyên môn rất uyên thâm nhưng bài giảng thường khô khan, khó hiểu vì thầy chỉ đọc lại nguyên văn tài liệu chuyên ngành mà không biết điều chỉnh cho phù hợp với trình độ học sinh. Giáo viên này đang hạn chế ở năng lực nào?",
+        options: {
+          a: "Năng lực vạch dự án phát triển nhân cách.",
+          b: "Năng lực chế biến tài liệu học tập.",
+          c: "Năng lực tổ chức các hoạt động xã hội.",
+          d: "Năng lực hiểu biết tri thức chuyên môn."
+        },
+        answer: "b",
+        explanation: "Năng lực chế biến tài liệu học tập là khả năng gia công kiến thức khoa học thành bài giảng vừa sức, sinh động và dễ hiểu với học sinh."
+      },
+      {
+        id: 28,
+        question: "Quy luật tình cảm nào thể hiện qua câu tục ngữ \"Gần thường xa thương\"?",
+        options: {
+          a: "Quy luật tương phản.",
+          b: "Quy luật pha trộn.",
+          c: "Quy luật thích ứng.",
+          d: "Quy luật lây lan."
+        },
+        answer: "c",
+        explanation: "Quy luật thích ứng: tình cảm lặp lại đơn điệu dễ bị lắng xuống (gần thường), còn khi xa cách cảm xúc lại trỗi dậy mạnh hơn (xa thương)."
+      },
+      {
+        id: 29,
+        question: "Một học sinh lớp 8 hiểu rõ định nghĩa khoa học về lớp thú, nhưng trong bài kiểm tra vẫn xếp cá voi vào nhóm loài cá. Hiện tượng này phản ánh đặc điểm nào của tư duy lứa tuổi thiếu niên?",
+        options: {
+          a: "Tính phê phán của tư duy phát triển quá mức khiến học sinh phủ nhận các quy luật phân loại khoa học.",
+          b: "Các em nắm được dấu hiệu bản chất của khái niệm nhưng chưa biết phân biệt trong mọi trường hợp cụ thể.",
+          c: "Tư duy hình tượng cụ thể đã biến mất hoàn toàn, nhường chỗ cho tư duy trừu tượng thuần túy.",
+          d: "Trí nhớ máy móc chiếm ưu thế tuyệt đối nên học sinh chỉ ghi nhớ tên gọi bề ngoài của sự vật."
+        },
+        answer: "b",
+        explanation: "Tư duy trừu tượng của thiếu niên đang hình thành nên đôi khi vẫn bị chi phối bởi dấu hiệu trực quan bề ngoài (cá voi sống dưới nước, giống cá)."
+      },
+      {
+        id: 30,
+        question: "Nguồn gốc của hiện tượng tâm lí người là:",
+        options: {
+          a: "điều kiện địa lí tự nhiên, trong đó các mối quan hệ tự nhiên là cái quyết định.",
+          b: "thế giới khách quan, trong đó các mối quan hệ xã hội là cái quyết định.",
+          c: "sản phẩm tinh thần thuần túy do bộ não tự tiết ra, trong đó bộ não là cái quyết định.",
+          d: "trạng thái sinh lí di truyền của hệ thần kinh, trong đó các mối quan hệ di truyền là cái quyết định."
+        },
+        answer: "b",
+        explanation: "Tâm lí người có nguồn gốc từ thế giới khách quan, trong đó các mối quan hệ xã hội – lịch sử giữ vai trò quyết định bản chất."
+      },
+      {
+        id: 31,
+        question: "Những thái độ cảm xúc ổn định của con người đối với hiện thực, phản ánh ý nghĩa của chúng trong mối liên hệ với nhu cầu và động cơ của họ, là định nghĩa của:",
+        options: {
+          a: "Xúc động.",
+          b: "Tâm trạng.",
+          c: "Xúc cảm.",
+          d: "Tình cảm."
+        },
+        answer: "d",
+        explanation: "Tình cảm là những thái độ cảm xúc mang tính ổn định, khái quát và bền vững của con người đối với hiện thực."
+      },
+      {
+        id: 32,
+        question: "Nhằm hạn chế tác động tiêu cực từ các nhóm, hội tự phát ngoài nhà trường đối với học sinh THPT, nhà trường và giáo viên cần thực hiện giải pháp nào sau đây?",
+        options: {
+          a: "Tổ chức các hoạt động tập thể trong nhà trường phong phú, sinh động để thu hút tính tích cực của các em.",
+          b: "Yêu cầu phụ huynh giám sát toàn bộ thời gian rảnh rỗi của học sinh tại nhà sau giờ học chính khóa.",
+          c: "Chia tách các nhóm bạn thân trong lớp thành nhiều tổ khác nhau để phá vỡ sự liên kết giữa các em.",
+          d: "Ban hành nội quy cấm học sinh tham gia bất kỳ hoạt động giao lưu nào ngoài phạm vi lớp học."
+        },
+        answer: "a",
+        explanation: "Tạo sân chơi và hoạt động tập thể lành mạnh đáp ứng nhu cầu giao lưu, khẳng định mình của học sinh THPT, hạn chế sức hút của nhóm tự phát."
+      },
+      {
+        id: 33,
+        question: "Để giúp người học nâng cao tinh thần tự giác và phát triển năng lực tự ý thức trong quá trình học tập, phương pháp nào sau đây là phù hợp nhất?",
+        options: {
+          a: "Yêu cầu người học ghi nhớ máy móc các đáp án mẫu mà không cần phân tích bản chất logic.",
+          b: "Hạn chế việc cho người học tự phân tích những lỗi sai mà mình đã gặp phải trong quá trình làm bài.",
+          c: "Duy trì thói quen học tập phụ thuộc hoàn toàn vào sự nhắc nhở, thúc ép từ người khác.",
+          d: "Khuyến khích người học tự nhận thức, tự đánh giá và tự điều chỉnh hành vi, kết quả học tập của bản thân."
+        },
+        answer: "d",
+        explanation: "Tự ý thức và tính tự giác phát triển thông qua việc người học tự soi chiếu, tự đánh giá và tự điều chỉnh quá trình học tập của mình."
+      },
+      {
+        id: 34,
+        question: "Đặc điểm lao động nào phân biệt rõ nhất nghề thầy giáo với các nghề khác cũng có đối tượng quan hệ trực tiếp là con người (như bác sĩ, hướng dẫn viên du lịch)?",
+        options: {
+          a: "Công cụ lao động chủ yếu của người thầy giáo chính là nhân cách hoàn thiện của bản thân họ.",
+          b: "Sản phẩm lao động của người thầy giáo có thể nhìn thấy và đánh giá kết quả ngay lập tức.",
+          c: "Công cụ lao động chủ yếu của người thầy giáo là hệ thống phương tiện kỹ thuật hiện đại.",
+          d: "Lao động của người thầy giáo chỉ giới hạn nghiêm ngặt trong không gian lớp học và giờ hành chính."
+        },
+        answer: "a",
+        explanation: "Người giáo viên dùng chính nhân cách, phẩm chất và lối sống mẫu mực của bản thân làm công cụ chủ yếu để giáo dục nhân cách học sinh."
+      },
+      {
+        id: 35,
+        question: "Theo C. Mác, điểm khác nhau cơ bản nhất giữa con người và con vật là gì?",
+        options: {
+          a: "Con người có hệ thần kinh tiến hóa hơn.",
+          b: "Con người có xúc cảm, tình cảm.",
+          c: "Con người có cơ quan thị giác tinh vi hơn.",
+          d: "Con người là một chủ thể có ý thức."
+        },
+        answer: "d",
+        explanation: "Ý thức (gắn với lao động xã hội và ngôn ngữ) là đặc trưng bản chất phân biệt con người với thế giới động vật."
+      },
+      {
+        id: 36,
+        question: "Khả năng nhận thức cao nhất chỉ có ở con người, giúp con người hiểu được các tri thức đã tiếp thu và được phản ánh thông qua ngôn ngữ là gì?",
+        options: {
+          a: "Bản năng.",
+          b: "Vô thức.",
+          c: "Ý thức.",
+          d: "Tiềm thức."
+        },
+        answer: "c",
+        explanation: "Ý thức là hình thức phản ánh tâm lý cao nhất chỉ có ở con người, gắn liền với ngôn ngữ."
+      },
+      {
+        id: 37,
+        question: "Nhiều học sinh lớp 12 chỉ tập trung học thật giỏi các môn thuộc tổ hợp xét tuyển đại học và tỏ ra thờ ơ, bỏ bê các môn học còn lại. Nguyên nhân tâm lý trực tiếp dẫn đến hiện tượng \"học lệch\" này là gì?",
+        options: {
+          a: "Hứng thú học tập của học sinh THPT mang tính lựa chọn cao và gắn liền với khuynh hướng nghề nghiệp.",
+          b: "Năng lực chú ý có chủ định và khả năng phân phối chú ý của học sinh THPT bị suy giảm đáng kể.",
+          c: "Nội dung chương trình các môn học ngoài tổ hợp xét tuyển không có tính khoa học và thực tiễn.",
+          d: "Sự phát triển trí tuệ của học sinh THPT không cho phép các em tiếp thu nhiều lĩnh vực tri thức cùng lúc."
+        },
+        answer: "a",
+        explanation: "Học sinh cuối cấp THPT có hứng thú nhận thức phân hóa rõ rệt theo định hướng chọn ngành, chọn nghề đại học."
+      },
+      {
+        id: 38,
+        question: "Trong công tác giáo dục đạo đức cho học sinh phổ thông, để chuyển hóa \"tri thức đạo đức\" thành \"niềm tin đạo đức\" vững chắc, biện pháp cốt lõi nhất mà giáo viên cần tổ chức là gì?",
+        options: {
+          a: "Đưa ra các hình thức kỷ luật nghiêm khắc đối với những học sinh chưa nắm vững lý thuyết về chuẩn mực đạo đức.",
+          b: "Tổ chức cho học sinh trực tiếp trải nghiệm và thực hành các chuẩn mực đạo đức trong hoạt động thực tiễn.",
+          c: "Tăng cường các bài giảng lý thuyết đạo đức kết hợp với việc kiểm tra, đánh giá bằng hình thức trắc nghiệm.",
+          d: "Tổ chức cho học sinh chép lại và học thuộc lòng các quy tắc ứng xử văn minh trong nhà trường."
+        },
+        answer: "b",
+        explanation: "Chỉ thông qua trải nghiệm và thực hành trong hoạt động thực tiễn, tri thức đạo đức mới chuyển hóa thành niềm tin đạo đức bền vững."
+      },
+      {
+        id: 39,
+        question: "Ngưỡng cảm giác là gì?",
+        options: {
+          a: "Khả năng phản ánh trọn vẹn các thuộc tính bề ngoài của sự vật, hiện tượng khi chúng tác động trực tiếp vào giác quan.",
+          b: "Mức độ biến đổi của quá trình nhận thức khi xuất hiện các kích thích mới lạ từ môi trường xung quanh.",
+          c: "Giới hạn của cường độ mà ở đó kích thích gây ra được cảm giác.",
+          d: "Khả năng duy trì sự tập trung chú ý lâu dài vào một hay một số đối tượng của hoạt động."
+        },
+        answer: "c",
+        explanation: "Ngưỡng cảm giác là giới hạn cường độ kích thích mà ở đó kích thích gây ra được cảm giác (ngưỡng dưới và ngưỡng trên)."
+      },
+      {
+        id: 40,
+        question: "Loại trí nhớ phản ánh các ý nghĩ, tư tưởng của con người và gắn liền với hệ thống tín hiệu thứ hai là gì?",
+        options: {
+          a: "Trí nhớ hình ảnh.",
+          b: "Trí nhớ cảm xúc.",
+          c: "Trí nhớ từ ngữ - logic.",
+          d: "Trí nhớ vận động."
+        },
+        answer: "c",
+        explanation: "Trí nhớ từ ngữ - logic ghi giữ và tái hiện các ý nghĩ, khái niệm, tư tưởng gắn liền với ngôn ngữ (hệ thống tín hiệu thứ hai)."
+      },
+      {
+        id: 41,
+        question: "Khi viết bảng việc giáo viên sử dụng màu sắc khác biệt để gạch chân các từ khóa là ứng dụng quy luật tri giác nào?",
+        options: {
+          a: "Quy luật tính lựa chọn của tri giác.",
+          b: "Quy luật tổng giác.",
+          c: "Quy luật ảo ảnh.",
+          d: "Quy luật tính ổn định của tri giác."
+        },
+        answer: "a",
+        explanation: "Dùng màu sắc và gạch chân giúp tách từ khóa (đối tượng tri giác) nổi bật lên khỏi nền bảng (bối cảnh)."
+      },
+      {
+        id: 42,
+        question: "Khả năng cùng một lúc chú ý đầy đủ đến nhiều đối tượng hay nhiều hoạt động khác nhau một cách có chủ định là thuộc tính nào?",
+        options: {
+          a: "Sự di chuyển chú ý.",
+          b: "Sự bền vững chú ý.",
+          c: "Sức tập trung chú ý.",
+          d: "Sự phân phối chú ý."
+        },
+        answer: "d",
+        explanation: "Sự phân phối chú ý là khả năng hướng ý thức đồng thời vào nhiều đối tượng hoặc nhiều hoạt động khác nhau một cách có chủ định."
+      },
+      {
+        id: 43,
+        question: "Sự tri giác sai lệch về sự vật hiện tượng một cách khách quan trong những điều kiện nhất định gọi là hiện tượng gì?",
+        options: {
+          a: "Ảo ảnh tri giác.",
+          b: "Tính lựa chọn của tri giác.",
+          c: "Tổng giác.",
+          d: "Tính có ý nghĩa của tri giác."
+        },
+        answer: "a",
+        explanation: "Ảo ảnh tri giác là sự phản ánh sai lệch một cách khách quan về đối tượng do các điều kiện tác động nhất định."
+      },
+      {
+        id: 44,
+        question: "Trong tiết sinh hoạt lớp ở bậc THCS, khi một học sinh vi phạm nội quy, giáo viên cần đặc biệt lưu ý điều gì về tâm lý lứa tuổi của các em?",
+        options: {
+          a: "Giao toàn bộ quyền quyết định hình thức kỷ luật cho ban cán sự lớp để đề cao tính tự quản của thiếu niên.",
+          b: "Tránh dùng những lời lẽ xúc phạm danh dự trước tập thể hoặc để tập thể tẩy chay, cô lập cá nhân em đó.",
+          c: "Yêu cầu cả lớp lên án gay gắt hành vi của bạn để tạo áp lực tâm lý giúp em đó nhanh chóng sửa chữa.",
+          d: "Chuyển ngay học sinh vi phạm sang lớp khác để tránh làm ảnh hưởng xấu đến phong trào thi đua chung."
+        },
+        answer: "b",
+        explanation: "Thiếu niên có lòng tự trọng cao và rất nhạy cảm với sự đánh giá của bạn bè; phê bình xúc phạm trước lớp dễ gây tổn thương tâm lý nặng nề."
+      },
+      {
+        id: 45,
+        question: "Cách sáng tạo hình ảnh mới trong tưởng tượng bằng cách kết hợp các bộ phận của nhiều sự vật lại mà các bộ phận vẫn giữ nguyên gọi là gì?",
+        options: {
+          a: "Điển hình hóa.",
+          b: "Chắp ghép.",
+          c: "Liên hợp.",
+          d: "Loại suy."
+        },
+        answer: "b",
+        explanation: "Chắp ghép là cách ghép các bộ phận của nhiều sự vật khác nhau thành hình ảnh mới mà các bộ phận đó vẫn giữ nguyên đặc điểm ban đầu."
+      }
+    ];
+
+    /**
+     * =========================================================================
+     * BỘ ÂM THANH NHẸ NHÀNG SỬ DỤNG WEB AUDIO API (KHÔNG CẦN FILE NGOÀI)
+     * =========================================================================
+     */
+    class SoundEngine {
+      constructor() {
+        this.ctx = null;
+        this.enabled = true;
+      }
+
+      ensureContext() {
+        if (!this.ctx && typeof window !== 'undefined') {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (AudioCtx) {
+            this.ctx = new AudioCtx();
+          }
+        }
+        if (this.ctx && this.ctx.state === 'suspended') {
+          this.ctx.resume().catch(() => {});
+        }
+      }
+
+      playTone(freq, duration, type = 'sine', volume = 0.08, delay = 0) {
+        if (!this.enabled) return;
+        try {
+          this.ensureContext();
+          if (!this.ctx) return;
+          const now = this.ctx.currentTime + delay;
+          const osc = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+
+          osc.type = type;
+          osc.frequency.setValueAtTime(freq, now);
+
+          gain.gain.setValueAtTime(0.0001, now);
+          gain.gain.exponentialRampToValueAtTime(volume, now + 0.015);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+
+          osc.connect(gain);
+          gain.connect(this.ctx.destination);
+
+          osc.start(now);
+          osc.stop(now + duration + 0.02);
+        } catch (err) {
+          // Bỏ qua lỗi âm thanh nếu trình duyệt chặn
+        }
+      }
+
+      playSelect() {
+        this.playTone(520, 0.07, 'sine', 0.05);
+      }
+
+      playCorrect() {
+        this.playTone(587.33, 0.14, 'triangle', 0.09, 0);
+        this.playTone(880, 0.22, 'triangle', 0.09, 0.09);
+      }
+
+      playWrong() {
+        this.playTone(260, 0.16, 'sine', 0.08, 0);
+        this.playTone(207.65, 0.24, 'sine', 0.07, 0.11);
+      }
+
+      playComplete() {
+        const notes = [523.25, 659.25, 783.99, 1046.5];
+        notes.forEach((n, idx) => {
+          this.playTone(n, 0.25, 'triangle', 0.08, idx * 0.09);
+        });
+      }
+    }
+
+    const sound = new SoundEngine();
+
+    /**
+     * =========================================================================
+     * TRẠNG THÁI ỨNG DỤNG & LƯU TRỮ LOCALSTORAGE
+     * =========================================================================
+     */
+    const STORAGE_KEYS = {
+      WRONG_IDS: 'giamatamly_wrong_ids_v1',
+      MASTERED_IDS: 'giamatamly_mastered_ids_v1',
+      SOUND_ENABLED: 'giamatamly_sound_v1',
+      TIMER_ENABLED: 'giamatamly_timer_v1'
+    };
+
+    function loadArrayFromStorage(key) {
+      try {
+        const raw = localStorage.getItem(key);
+        const parsed = raw ? JSON.parse(raw) : [];
+        return Array.isArray(parsed) ? parsed : [];
+      } catch {
+        return [];
+      }
+    }
+
+    function saveToStorage(key, val) {
+      try {
+        localStorage.setItem(key, JSON.stringify(val));
+      } catch {
+        // Bỏ qua nếu bộ nhớ đầy hoặc bị chặn
+      }
+    }
+
+    const state = {
+      screen: 'home', // 'home' | 'play' | 'summary'
+      mode: 'sequential', // 'sequential' | 'random15' | 'review_wrong'
+      questions: [], // Danh sách câu hỏi của lượt chơi hiện tại
+      currentIndex: 0,
+      // Lưu lịch sử trả lời từng câu trong lượt chơi hiện tại:
+      // { questionId, selectedOption, isCorrect, pointsEarned, timeSpentSec }
+      answers: {},
+      score: 0,
+      streak: 0,
+      bestStreak: 0,
+      speedBonusTotal: 0,
+      timerEnabled: (() => {
+        try {
+          const v = localStorage.getItem(STORAGE_KEYS.TIMER_ENABLED);
+          return v === null ? true : v === 'true';
+        } catch {
+          return true;
+        }
+      })(),
+      soundEnabled: (() => {
+        try {
+          const v = localStorage.getItem(STORAGE_KEYS.SOUND_ENABLED);
+          return v === null ? true : v === 'true';
+        } catch {
+          return true;
+        }
+      })(),
+      elapsedSeconds: 0,
+      questionStartTime: Date.now(),
+      timerInterval: null,
+      wrongIds: loadArrayFromStorage(STORAGE_KEYS.WRONG_IDS),
+      masteredIds: loadArrayFromStorage(STORAGE_KEYS.MASTERED_IDS),
+      showNavDrawer: false,
+      summaryFilter: 'all' // 'all' | 'wrong' | 'correct'
+    };
+
+    sound.enabled = state.soundEnabled;
+
+    /**
+     * =========================================================================
+     * CÁC HÀM TIỆN ÍCH
+     * =========================================================================
+     */
+    function showToast(message, type = 'info') {
+      const container = document.getElementById('toast-container');
+      if (!container) return;
+      const toast = document.createElement('div');
+      const colorMap = {
+        info: 'bg-slate-800 text-white border-slate-700',
+        success: 'bg-emerald-600 text-white border-emerald-500',
+        warning: 'bg-amber-600 text-white border-amber-500'
+      };
+      toast.className = `px-4 py-2.5 rounded-xl border shadow-lg text-sm font-medium animate-fade-up ${colorMap[type] || colorMap.info}`;
+      toast.textContent = message;
+      container.appendChild(toast);
+
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        toast.style.transform = 'translateY(8px)';
+        toast.style.transition = 'all 0.2s ease';
+        setTimeout(() => toast.remove(), 220);
+      }, 2400);
+    }
+
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function formatTime(totalSeconds) {
+      const mins = Math.floor(totalSeconds / 60);
+      const secs = totalSeconds % 60;
+      return `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+    }
+
+    function getRankInfo(accuracyPercent) {
+      if (accuracyPercent >= 90) {
+        return {
+          title: 'Chuyên Gia Giáo Dục Học',
+          badge: '🏆',
+          desc: 'Tư duy sắc bén, am hiểu sâu sắc quy luật tâm lí và nguyên tắc sư phạm.',
+          colorClass: 'from-amber-500 to-orange-600 text-white',
+          pillClass: 'bg-amber-100 text-amber-800 border-amber-200'
+        };
+      }
+      if (accuracyPercent >= 75) {
+        return {
+          title: 'Nhà Phân Tích Sắc Sảo',
+          badge: '🎓',
+          desc: 'Nắm vững các khái niệm cốt lõi và vận dụng tốt vào tình huống thực tiễn.',
+          colorClass: 'from-brand-600 to-indigo-700 text-white',
+          pillClass: 'bg-indigo-100 text-indigo-800 border-indigo-200'
+        };
+      }
+      if (accuracyPercent >= 50) {
+        return {
+          title: 'Nhà Nghiên Cứu Triển Vọng',
+          badge: '📘',
+          desc: 'Đã có nền tảng cơ bản; hãy ôn lại các câu sai để củng cố thêm chiều sâu.',
+          colorClass: 'from-teal-600 to-emerald-600 text-white',
+          pillClass: 'bg-teal-100 text-teal-800 border-teal-200'
+        };
+      }
+      return {
+        title: 'Tân Binh Tâm Lý',
+        badge: '🌱',
+        desc: 'Khởi đầu tuyệt vời! Đọc kỹ phần giải thích và thử lại để nâng cao điểm số.',
+        colorClass: 'from-slate-700 to-slate-900 text-white',
+        pillClass: 'bg-slate-200 text-slate-800 border-slate-300'
+      };
+    }
+
+    function getModeLabel(mode) {
+      switch (mode) {
+        case 'sequential':
+          return 'Luyện tập 45 câu (Theo thứ tự)';
+        case 'random15':
+          return 'Thử thách ngẫu nhiên (15 câu)';
+        case 'review_wrong':
+          return 'Ôn câu sai / Chế độ ôn tập';
+        default:
+          return 'Luyện tập';
+      }
+    }
+
+    /**
+     * =========================================================================
+     * ĐIỀU KHIỂN ĐỒNG HỒ & VÒNG ĐỜI LƯỢT CHƠI
+     * =========================================================================
+     */
+    function startTimer() {
+      stopTimer();
+      if (!state.timerEnabled) return;
+      state.timerInterval = setInterval(() => {
+        if (state.screen === 'play' && state.timerEnabled) {
+          state.elapsedSeconds += 1;
+          const timerEl = document.getElementById('live-timer');
+          if (timerEl) {
+            timerEl.textContent = formatTime(state.elapsedSeconds);
+          }
+        }
+      }, 1000);
+    }
+
+    function stopTimer() {
+      if (state.timerInterval) {
+        clearInterval(state.timerInterval);
+        state.timerInterval = null;
+      }
+    }
+
+    function startGame(mode) {
+      let pool = [];
+      if (mode === 'sequential') {
+        pool = [...QUESTIONS_DATA];
+      } else if (mode === 'random15') {
+        pool = shuffleArray(QUESTIONS_DATA).slice(0, 15);
+      } else if (mode === 'review_wrong') {
+        if (state.wrongIds.length > 0) {
+          const wrongSet = new Set(state.wrongIds);
+          pool = QUESTIONS_DATA.filter((q) => wrongSet.has(q.id));
+          showToast(`Bắt đầu ôn tập ${pool.length} câu đã làm sai!`, 'info');
+        } else {
+          // Nếu chưa có câu sai nào, chuyển sang chế độ ôn tập ngẫu nhiên có giải thích ngay
+          pool = shuffleArray(QUESTIONS_DATA).slice(0, 10);
+          showToast('Bạn chưa có câu sai nào! Đang mở 10 câu ôn tập ngẫu nhiên.', 'success');
+        }
+      }
+
+      if (!pool.length) {
+        pool = [...QUESTIONS_DATA];
+      }
+
+      state.mode = mode;
+      state.questions = pool;
+      state.currentIndex = 0;
+      state.answers = {};
+      state.score = 0;
+      state.streak = 0;
+      state.bestStreak = 0;
+      state.speedBonusTotal = 0;
+      state.elapsedSeconds = 0;
+      state.questionStartTime = Date.now();
+      state.showNavDrawer = false;
+      state.summaryFilter = 'all';
+      state.screen = 'play';
+
+      sound.playSelect();
+      startTimer();
+      render();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function finishGame() {
+      stopTimer();
+      state.screen = 'summary';
+      state.showNavDrawer = false;
+      sound.playComplete();
+      render();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function goToHome() {
+      stopTimer();
+      state.screen = 'home';
+      state.showNavDrawer = false;
+      sound.playSelect();
+      render();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    /**
+     * =========================================================================
+     * XỬ LÝ TRẢ LỜI CÂU HỎI & TÍNH ĐIỂM
+     * =========================================================================
+     */
+    function selectOption(optionKey) {
+      if (state.screen !== 'play') return;
+      const q = state.questions[state.currentIndex];
+      if (!q) return;
+
+      // Không cho chọn lại nếu câu này đã được trả lời rồi
+      if (state.answers[q.id]) return;
+
+      const isCorrect = optionKey === q.answer;
+      const timeSpentSec = Math.max(0, (Date.now() - state.questionStartTime) / 1000);
+
+      let basePoints = 0;
+      let streakBonus = 0;
+      let speedBonus = 0;
+
+      if (isCorrect) {
+        state.streak += 1;
+        if (state.streak > state.bestStreak) {
+          state.bestStreak = state.streak;
+        }
+        basePoints = 100;
+        // Thưởng chuỗi thắng tối đa +50 điểm
+        streakBonus = Math.min((state.streak - 1) * 15, 50);
+
+        // Thưởng tốc độ đặc biệt ở chế độ Thử thách ngẫu nhiên (15 câu)
+        if (state.mode === 'random15') {
+          if (timeSpentSec <= 6) {
+            speedBonus = 40;
+          } else if (timeSpentSec <= 12) {
+            speedBonus = 25;
+          } else if (timeSpentSec <= 20) {
+            speedBonus = 10;
+          }
+        } else {
+          // Chế độ thường vẫn có thưởng tốc độ nhẹ cho phản xạ nhanh
+          speedBonus = timeSpentSec <= 10 ? 15 : (timeSpentSec <= 20 ? 5 : 0);
+        }
+
+        const totalEarned = basePoints + streakBonus + speedBonus;
+        state.score += totalEarned;
+        state.speedBonusTotal += speedBonus;
+
+        // Cập nhật danh sách câu sai / câu đã nắm vững
+        state.wrongIds = state.wrongIds.filter((id) => id !== q.id);
+        if (!state.masteredIds.includes(q.id)) {
+          state.masteredIds.push(q.id);
+        }
+
+        sound.playCorrect();
+
+        state.answers[q.id] = {
+          questionId: q.id,
+          selectedOption: optionKey,
+          isCorrect: true,
+          pointsEarned: totalEarned,
+          basePoints,
+          streakBonus,
+          speedBonus,
+          timeSpentSec: Number(timeSpentSec.toFixed(1))
+        };
+      } else {
+        state.streak = 0;
+        if (!state.wrongIds.includes(q.id)) {
+          state.wrongIds.push(q.id);
+        }
+        state.masteredIds = state.masteredIds.filter((id) => id !== q.id);
+
+        sound.playWrong();
+
+        state.answers[q.id] = {
+          questionId: q.id,
+          selectedOption: optionKey,
+          isCorrect: false,
+          pointsEarned: 0,
+          basePoints: 0,
+          streakBonus: 0,
+          speedBonus: 0,
+          timeSpentSec: Number(timeSpentSec.toFixed(1))
+        };
+      }
+
+      saveToStorage(STORAGE_KEYS.WRONG_IDS, state.wrongIds);
+      saveToStorage(STORAGE_KEYS.MASTERED_IDS, state.masteredIds);
+
+      render();
+    }
+
+    function nextQuestion() {
+      if (state.screen !== 'play') return;
+      if (state.currentIndex < state.questions.length - 1) {
+        state.currentIndex += 1;
+        state.questionStartTime = Date.now();
+        sound.playSelect();
+        render();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      } else {
+        finishGame();
+      }
+    }
+
+    function prevQuestion() {
+      if (state.screen !== 'play') return;
+      if (state.currentIndex > 0) {
+        state.currentIndex -= 1;
+        state.questionStartTime = Date.now();
+        sound.playSelect();
+        render();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    }
+
+    function jumpToQuestion(idx) {
+      if (state.screen !== 'play') return;
+      if (idx >= 0 && idx < state.questions.length) {
+        state.currentIndex = idx;
+        state.questionStartTime = Date.now();
+        state.showNavDrawer = false;
+        sound.playSelect();
+        render();
+      }
+    }
+
+    function toggleSound() {
+      state.soundEnabled = !state.soundEnabled;
+      sound.enabled = state.soundEnabled;
+      saveToStorage(STORAGE_KEYS.SOUND_ENABLED, state.soundEnabled);
+      showToast(state.soundEnabled ? 'Đã bật hiệu ứng âm thanh' : 'Đã tắt hiệu ứng âm thanh', 'info');
+      render();
+    }
+
+    function toggleTimerSetting() {
+      state.timerEnabled = !state.timerEnabled;
+      saveToStorage(STORAGE_KEYS.TIMER_ENABLED, state.timerEnabled);
+      if (state.screen === 'play') {
+        if (state.timerEnabled) {
+          startTimer();
+        } else {
+          stopTimer();
+        }
+      }
+      showToast(state.timerEnabled ? 'Đã bật bộ đếm giờ' : 'Đã tắt bộ đếm giờ', 'info');
+      render();
+    }
+
+    function resetProgressData() {
+      state.wrongIds = [];
+      state.masteredIds = [];
+      saveToStorage(STORAGE_KEYS.WRONG_IDS, []);
+      saveToStorage(STORAGE_KEYS.MASTERED_IDS, []);
+      showToast('Đã xóa lịch sử câu sai và tiến độ lưu trữ.', 'success');
+      render();
+    }
+
+    /**
+     * =========================================================================
+     * HỖ TRỢ PHÍM TẮT BÀN PHÍM (A/B/C/D hoặc 1/2/3/4 và Enter)
+     * =========================================================================
+     */
+    document.addEventListener('keydown', (e) => {
+      if (state.screen !== 'play') return;
+      if (e.target && ['INPUT', 'TEXTAREA', 'SELECT'].includes(e.target.tagName)) return;
+
+      const key = e.key.toLowerCase();
+      const optionMap = {
+        a: 'a',
+        '1': 'a',
+        b: 'b',
+        '2': 'b',
+        c: 'c',
+        '3': 'c',
+        d: 'd',
+        '4': 'd'
+      };
+
+      const q = state.questions[state.currentIndex];
+      if (!q) return;
+
+      if (optionMap[key] && !state.answers[q.id]) {
+        e.preventDefault();
+        selectOption(optionMap[key]);
+      } else if (e.key === 'Enter' && state.answers[q.id]) {
+        e.preventDefault();
+        nextQuestion();
+      } else if (e.key === 'ArrowRight' && state.answers[q.id]) {
+        e.preventDefault();
+        nextQuestion();
+      } else if (e.key === 'ArrowLeft') {
+        e.preventDefault();
+        prevQuestion();
+      }
+    });
+
+    /**
+     * =========================================================================
+     * CÁC THÀNH PHẦN GIAO DIỆN (RENDER)
+     * =========================================================================
+     */
+    function renderTopBar() {
+      return `
+        <header class="sticky top-0 z-30 bg-white/90 backdrop-blur-md border-b border-slate-200/80">
+          <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+            <!-- Logo & Tên trò chơi -->
+            <button
+              type="button"
+              onclick="goToHome()"
+              class="flex items-center gap-3 text-left group focus:outline-none"
+              title="Về trang chủ"
+            >
+              <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-brand-600 to-accent-600 flex items-center justify-center text-white shadow-md group-hover:scale-105 transition-transform">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" />
+                </svg>
+              </div>
+              <div>
+                <div class="font-display font-extrabold text-sm sm:text-base text-slate-900 leading-tight tracking-tight">
+                  Giải Mã Tâm Lý &amp; Giáo Dục Học
+                </div>
+                <div class="text-[11px] sm:text-xs text-slate-500 font-medium hidden xs:block">
+                  Ngân hàng 45 câu hỏi chuẩn học thuật
+                </div>
+              </div>
+            </button>
+
+            <!-- Các nút điều khiển nhanh: Đồng hồ & Âm thanh -->
+            <div class="flex items-center gap-2">
+              <button
+                type="button"
+                onclick="toggleTimerSetting()"
+                class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold border transition-all ${
+                  state.timerEnabled
+                    ? 'bg-indigo-50 text-brand-700 border-indigo-200 hover:bg-indigo-100'
+                    : 'bg-slate-100 text-slate-500 border-slate-200 hover:bg-slate-200'
+                }"
+                title="Bật hoặc tắt bộ đếm giờ"
+              >
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+                <span class="hidden sm:inline">${state.timerEnabled ? 'Đếm giờ: Bật' : 'Đếm giờ: Tắt'}</span>
+              </button>
+
+              <button
+                type="button"
+                onclick="toggleSound()"
+                class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold border transition-all ${
+                  state.soundEnabled
+                    ? 'bg-teal-50 text-accent-600 border-teal-200 hover:bg-teal-100'
+                    : 'bg-slate-100 text-slate-500 border-slate-200 hover:bg-slate-200'
+                }"
+                title="Bật hoặc tắt âm thanh phản hồi"
+              >
+                ${
+                  state.soundEnabled
+                    ? `<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z" />
+                       </svg>`
+                    : `<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z" />
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M17 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2" />
+                       </svg>`
+                }
+                <span class="hidden sm:inline">${state.soundEnabled ? 'Âm thanh: Bật' : 'Âm thanh: Tắt'}</span>
+              </button>
+            </div>
+          </div>
+        </header>
+      `;
+    }
+
+    function renderHomeScreen() {
+      const wrongCount = state.wrongIds.length;
+      const masteredCount = state.masteredIds.length;
+
+      return `
+        <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-8 sm:py-12 animate-fade-up">
+          <!-- Khối chào mừng & giới thiệu học thuật -->
+          <section class="bg-white rounded-3xl border border-slate-200/80 shadow-card p-6 sm:p-10 mb-8 relative overflow-hidden">
+            <div class="absolute -right-16 -top-16 w-64 h-64 rounded-full bg-brand-100/60 blur-2xl pointer-events-none"></div>
+            <div class="absolute -left-16 -bottom-16 w-64 h-64 rounded-full bg-accent-100/60 blur-2xl pointer-events-none"></div>
+
+            <div class="relative z-10 max-w-3xl">
+              <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-brand-50 border border-brand-200 text-brand-700 text-xs font-bold mb-4">
+                <span>✦</span>
+                <span>Tâm Lý Học Đại Cương • Tâm Lý Học Lứa Tuổi &amp; Sư Phạm • Giáo Dục Học</span>
+              </div>
+
+              <h1 class="font-display text-2xl sm:text-4xl font-extrabold text-slate-900 tracking-tight leading-snug mb-3">
+                Chinh Phục <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-600 to-accent-600">45 Câu Hỏi Tâm Lý &amp; Giáo Dục Học</span>
+              </h1>
+
+              <p class="text-slate-600 text-sm sm:text-base leading-relaxed mb-6">
+                Hệ thống luyện tập và thử thách tương tác giúp sinh viên sư phạm, giáo viên và người học củng cố khái niệm, quy luật tâm lí, đặc điểm phát triển lứa tuổi và kỹ năng xử lý tình huống sư phạm kèm giải thích chi tiết sau từng đáp án.
+              </p>
+
+              <!-- Thống kê nhanh tiến độ cá nhân -->
+              <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                <div class="bg-slate-50 border border-slate-200/80 rounded-2xl p-3.5">
+                  <div class="text-xs font-semibold text-slate-500">Tổng ngân hàng</div>
+                  <div class="text-xl sm:text-2xl font-extrabold text-slate-900 mt-0.5">45 <span class="text-xs font-medium text-slate-500">câu</span></div>
+                </div>
+                <div class="bg-emerald-50/70 border border-emerald-200/80 rounded-2xl p-3.5">
+                  <div class="text-xs font-semibold text-emerald-700">Đã trả lời đúng</div>
+                  <div class="text-xl sm:text-2xl font-extrabold text-emerald-700 mt-0.5">${masteredCount} <span class="text-xs font-medium">/ 45</span></div>
+                </div>
+                <div class="bg-rose-50/70 border border-rose-200/80 rounded-2xl p-3.5">
+                  <div class="text-xs font-semibold text-rose-700">Cần ôn lại</div>
+                  <div class="text-xl sm:text-2xl font-extrabold text-rose-700 mt-0.5">${wrongCount} <span class="text-xs font-medium">câu sai</span></div>
+                </div>
+                <div class="bg-indigo-50/70 border border-indigo-200/80 rounded-2xl p-3.5 flex flex-col justify-between">
+                  <div class="text-xs font-semibold text-brand-700">Phím tắt hỗ trợ</div>
+                  <div class="text-xs font-bold text-slate-800 mt-1">A-D / 1-4 &amp; Enter</div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- 3 Chế độ chơi linh hoạt -->
+          <section class="mb-8">
+            <div class="flex items-center justify-between mb-4">
+              <h2 class="font-display text-lg sm:text-xl font-bold text-slate-900">Chọn chế độ trải nghiệm</h2>
+              ${
+                (wrongCount > 0 || masteredCount > 0)
+                  ? `<button
+                      type="button"
+                      onclick="resetProgressData()"
+                      class="text-xs font-semibold text-slate-500 hover:text-rose-600 underline underline-offset-4 transition-colors"
+                    >
+                      Đặt lại dữ liệu lưu
+                    </button>`
+                  : ''
+              }
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+              <!-- Chế độ 1: Luyện tập 45 câu theo thứ tự -->
+              <div class="bg-white rounded-3xl border border-slate-200/90 shadow-card hover:shadow-float hover:-translate-y-1 transition-all duration-200 p-6 flex flex-col justify-between">
+                <div>
+                  <div class="w-12 h-12 rounded-2xl bg-indigo-100 text-brand-700 flex items-center justify-center text-xl font-bold mb-4">
+                    📚
+                  </div>
+                  <div class="inline-block px-2.5 py-1 rounded-lg bg-indigo-50 text-brand-700 text-xs font-bold mb-2">
+                    Toàn diện • 45 câu
+                  </div>
+                  <h3 class="font-display text-lg font-bold text-slate-900 mb-2">
+                    Luyện tập 45 câu (Theo thứ tự)
+                  </h3>
+                  <p class="text-sm text-slate-600 leading-relaxed mb-6">
+                    Đi qua lần lượt từ câu 1 đến câu 45 theo mạch kiến thức chuẩn. Phù hợp để học chắc từng khái niệm và đọc giải thích chi tiết.
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  onclick="startGame('sequential')"
+                  class="w-full py-3.5 px-5 rounded-2xl bg-brand-600 hover:bg-brand-700 active:scale-[0.99] text-white font-semibold text-sm shadow-md shadow-brand-600/20 transition-all flex items-center justify-center gap-2"
+                >
+                  <span>Bắt đầu từ câu 1</span>
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+                  </svg>
+                </button>
+              </div>
+
+              <!-- Chế độ 2: Thử thách ngẫu nhiên 15 câu -->
+              <div class="bg-white rounded-3xl border-2 border-brand-500/30 shadow-card hover:shadow-float hover:-translate-y-1 transition-all duration-200 p-6 flex flex-col justify-between relative">
+                <div>
+                  <div class="flex items-center justify-between mb-4">
+                    <div class="w-12 h-12 rounded-2xl bg-amber-100 text-amber-700 flex items-center justify-center text-xl font-bold">
+                      ⚡
+                    </div>
+                    <span class="px-2.5 py-1 rounded-full bg-amber-100 text-amber-800 text-[11px] font-extrabold uppercase tracking-wide">
+                      Điểm &amp; Streak
+                    </span>
+                  </div>
+                  <div class="inline-block px-2.5 py-1 rounded-lg bg-amber-50 text-amber-700 text-xs font-bold mb-2">
+                    Tốc độ • 15 câu ngẫu nhiên
+                  </div>
+                  <h3 class="font-display text-lg font-bold text-slate-900 mb-2">
+                    Thử thách ngẫu nhiên (15 câu)
+                  </h3>
+                  <p class="text-sm text-slate-600 leading-relaxed mb-6">
+                    Rút ngẫu nhiên 15 câu hỏi, tích lũy điểm số, duy trì chuỗi thắng liên tiếp (streak) và nhận thêm điểm thưởng phản xạ nhanh.
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  onclick="startGame('random15')"
+                  class="w-full py-3.5 px-5 rounded-2xl bg-gradient-to-r from-brand-600 to-indigo-700 hover:from-brand-700 hover:to-indigo-800 active:scale-[0.99] text-white font-semibold text-sm shadow-md shadow-indigo-600/25 transition-all flex items-center justify-center gap-2"
+                >
+                  <span>Vào thử thách 15 câu</span>
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+                  </svg>
+                </button>
+              </div>
+
+              <!-- Chế độ 3: Ôn câu sai / Chế độ ôn tập -->
+              <div class="bg-white rounded-3xl border border-slate-200/90 shadow-card hover:shadow-float hover:-translate-y-1 transition-all duration-200 p-6 flex flex-col justify-between">
+                <div>
+                  <div class="w-12 h-12 rounded-2xl bg-teal-100 text-accent-600 flex items-center justify-center text-xl font-bold mb-4">
+                    🎯
+                  </div>
+                  <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-teal-50 text-accent-600 text-xs font-bold mb-2">
+                    <span>Củng cố</span>
+                    ${wrongCount > 0 ? `<span class="px-1.5 py-0.2 rounded bg-rose-100 text-rose-700 font-extrabold">${wrongCount} câu sai</span>` : ''}
+                  </div>
+                  <h3 class="font-display text-lg font-bold text-slate-900 mb-2">
+                    Ôn câu sai / Chế độ ôn tập
+                  </h3>
+                  <p class="text-sm text-slate-600 leading-relaxed mb-6">
+                    ${
+                      wrongCount > 0
+                        ? `Tập trung giải quyết ${wrongCount} câu hỏi bạn từng trả lời chưa chính xác, kèm giải thích chi tiết ngay sau khi chọn.`
+                        : 'Chế độ ôn tập chuyên sâu hiển thị giải thích ngay lập tức sau mỗi lựa chọn giúp bạn ghi nhớ lâu hơn.'
+                    }
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  onclick="startGame('review_wrong')"
+                  class="w-full py-3.5 px-5 rounded-2xl bg-accent-600 hover:bg-teal-700 active:scale-[0.99] text-white font-semibold text-sm shadow-md shadow-teal-600/20 transition-all flex items-center justify-center gap-2"
+                >
+                  <span>${wrongCount > 0 ? `Ôn ngay ${wrongCount} câu sai` : 'Mở chế độ ôn tập'}</span>
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                  </svg>
+                </button>
+              </div>
+            </div>
+          </section>
+
+          <!-- Gợi ý mẹo sử dụng nhanh -->
+          <section class="bg-slate-900 text-slate-100 rounded-3xl p-5 sm:p-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+            <div class="flex items-start sm:items-center gap-3.5">
+              <div class="w-10 h-10 rounded-2xl bg-white/10 flex items-center justify-center text-lg shrink-0">
+                ⌨️
+              </div>
+              <div>
+                <div class="font-semibold text-sm sm:text-base text-white">Mẹo thao tác nhanh trên bàn phím</div>
+                <div class="text-xs sm:text-sm text-slate-300 mt-0.5">
+                  Nhấn <kbd class="px-2 py-0.5 rounded bg-white/15 text-white font-mono text-xs">A</kbd>, <kbd class="px-2 py-0.5 rounded bg-white/15 text-white font-mono text-xs">B</kbd>, <kbd class="px-2 py-0.5 rounded bg-white/15 text-white font-mono text-xs">C</kbd>, <kbd class="px-2 py-0.5 rounded bg-white/15 text-white font-mono text-xs">D</kbd> (hoặc <kbd class="px-2 py-0.5 rounded bg-white/15 text-white font-mono text-xs">1</kbd>-<kbd class="px-2 py-0.5 rounded bg-white/15 text-white font-mono text-xs">4</kbd>) để chọn đáp án, và <kbd class="px-2 py-0.5 rounded bg-white/15 text-white font-mono text-xs">Enter</kbd> để chuyển câu tiếp theo.
+                </div>
+              </div>
+            </div>
+          </section>
+        </main>
+      `;
+    }
+
+    function renderQuestionNavigator() {
+      const total = state.questions.length;
+      const answeredCount = Object.keys(state.answers).length;
+
+      return `
+        <aside class="bg-white rounded-3xl border border-slate-200/80 shadow-card p-5 h-fit lg:sticky lg:top-24">
+          <div class="flex items-center justify-between mb-3">
+            <div>
+              <h3 class="font-display font-bold text-sm text-slate-900">Bảng điều hướng câu hỏi</h3>
+              <p class="text-xs text-slate-500 mt-0.5">Đã làm ${answeredCount}/${total} câu</p>
+            </div>
+            <button
+              type="button"
+              onclick="finishGame()"
+              class="text-xs font-bold text-brand-600 hover:text-brand-800 px-2.5 py-1.5 rounded-xl bg-brand-50 hover:bg-brand-100 transition-colors"
+            >
+              Nộp &amp; Tổng kết
+            </button>
+          </div>
+
+          <!-- Chú thích màu sắc -->
+          <div class="flex flex-wrap items-center gap-3 text-[11px] font-semibold text-slate-600 mb-3.5 pb-3 border-b border-slate-100">
+            <span class="inline-flex items-center gap-1.5">
+              <span class="w-2.5 h-2.5 rounded-full bg-brand-600"></span> Đang chọn
+            </span>
+            <span class="inline-flex items-center gap-1.5">
+              <span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span> Đúng
+            </span>
+            <span class="inline-flex items-center gap-1.5">
+              <span class="w-2.5 h-2.5 rounded-full bg-rose-500"></span> Sai
+            </span>
+            <span class="inline-flex items-center gap-1.5">
+              <span class="w-2.5 h-2.5 rounded-full bg-slate-200"></span> Chưa làm
+            </span>
+          </div>
+
+          <!-- Lưới ô số câu hỏi -->
+          <div class="grid grid-cols-6 sm:grid-cols-9 lg:grid-cols-5 gap-2 max-h-72 overflow-y-auto pr-1">
+            ${state.questions
+              .map((q, idx) => {
+                const ans = state.answers[q.id];
+                const isCurrent = idx === state.currentIndex;
+                let btnStyle = 'bg-slate-100 text-slate-700 border-slate-200 hover:bg-slate-200';
+                if (ans) {
+                  btnStyle = ans.isCorrect
+                    ? 'bg-emerald-100 text-emerald-800 border-emerald-300 font-bold'
+                    : 'bg-rose-100 text-rose-800 border-rose-300 font-bold';
+                }
+                if (isCurrent) {
+                  btnStyle += ' ring-2 ring-brand-600 ring-offset-1 bg-brand-600 text-white border-brand-600';
+                }
+
+                return `
+                  <button
+                    type="button"
+                    onclick="jumpToQuestion(${idx})"
+                    class="h-9 rounded-xl border text-xs font-semibold transition-all flex items-center justify-center ${btnStyle}"
+                    title="Câu ${idx + 1} (Mã #${q.id})"
+                  >
+                    ${idx + 1}
+                  </button>
+                `;
+              })
+              .join('')}
+          </div>
+        </aside>
+      `;
+    }
+
+    function renderPlayScreen() {
+      const q = state.questions[state.currentIndex];
+      const total = state.questions.length;
+      const answeredCount = Object.keys(state.answers).length;
+      const progressPercent = Math.round((answeredCount / total) * 100);
+      const currentAnswer = state.answers[q.id];
+      const isAnswered = Boolean(currentAnswer);
+
+      const optionKeys = ['a', 'b', 'c', 'd'];
+
+      return `
+        <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8">
+          <!-- Thanh thông tin trạng thái trò chơi -->
+          <div class="bg-white rounded-3xl border border-slate-200/80 shadow-card p-4 sm:p-5 mb-6">
+            <div class="flex flex-wrap items-center justify-between gap-3 mb-3">
+              <div class="flex items-center gap-2.5 flex-wrap">
+                <button
+                  type="button"
+                  onclick="goToHome()"
+                  class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition-colors"
+                >
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+                  </svg>
+                  <span>Trang chủ</span>
+                </button>
+                <span class="px-3 py-1.5 rounded-xl bg-indigo-50 text-brand-700 text-xs font-bold">
+                  ${getModeLabel(state.mode)}
+                </span>
+              </div>
+
+              <!-- Điểm số, Streak & Thời gian -->
+              <div class="flex items-center gap-2 sm:gap-3 flex-wrap">
+                <div class="px-3 py-1.5 rounded-xl bg-amber-50 border border-amber-200/80 text-amber-800 text-xs font-extrabold flex items-center gap-1.5">
+                  <span>⭐</span>
+                  <span>Điểm: ${state.score}</span>
+                </div>
+
+                <div class="px-3 py-1.5 rounded-xl ${
+                  state.streak >= 2
+                    ? 'bg-orange-100 border border-orange-300 text-orange-800 animate-pop'
+                    : 'bg-slate-100 border border-slate-200 text-slate-700'
+                } text-xs font-extrabold flex items-center gap-1">
+                  <span>🔥</span>
+                  <span>Streak: ${state.streak}</span>
+                </div>
+
+                ${
+                  state.timerEnabled
+                    ? `<div class="px-3 py-1.5 rounded-xl bg-slate-900 text-white text-xs font-mono font-bold flex items-center gap-1.5">
+                        <span>⏱</span>
+                        <span id="live-timer">${formatTime(state.elapsedSeconds)}</span>
+                       </div>`
+                    : ''
+                }
+
+                <button
+                  type="button"
+                  onclick="state.showNavDrawer = !state.showNavDrawer; render();"
+                  class="lg:hidden px-3 py-1.5 rounded-xl bg-brand-50 border border-brand-200 text-brand-700 text-xs font-bold"
+                >
+                  ${state.showNavDrawer ? 'Ẩn bảng câu' : `Câu ${state.currentIndex + 1}/${total}`}
+                </button>
+              </div>
+            </div>
+
+            <!-- Thanh tiến trình -->
+            <div class="flex items-center justify-between text-xs font-semibold text-slate-500 mb-1.5">
+              <span>Tiến độ hoàn thành: ${answeredCount}/${total} câu (${progressPercent}%)</span>
+              <span>Câu hiện tại: ${state.currentIndex + 1} / ${total}</span>
+            </div>
+            <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
+              <div
+                class="h-full bg-gradient-to-r from-brand-600 to-accent-500 rounded-full transition-all duration-300"
+                style="width: ${progressPercent}%"
+              ></div>
+            </div>
+          </div>
+
+          <!-- Bảng điều hướng nhanh trên thiết bị di động / tablet khi bật -->
+          ${
+            state.showNavDrawer
+              ? `<div class="lg:hidden mb-6 animate-fade-up">${renderQuestionNavigator()}</div>`
+              : ''
+          }
+
+          <!-- Bố cục chính: Thẻ câu hỏi bên trái + Bảng điều hướng bên phải (desktop) -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+            <div class="lg:col-span-8">
+              <article key="${q.id}-${state.currentIndex}" class="bg-white rounded-3xl border border-slate-200/80 shadow-card p-6 sm:p-8 animate-fade-up">
+                <!-- Nhãn câu hỏi -->
+                <div class="flex items-center justify-between gap-2 mb-4">
+                  <div class="inline-flex items-center gap-2">
+                    <span class="px-3 py-1 rounded-xl bg-brand-600 text-white text-xs font-extrabold">
+                      Câu ${state.currentIndex + 1}
+                    </span>
+                    <span class="px-2.5 py-1 rounded-xl bg-slate-100 text-slate-600 text-xs font-semibold">
+                      Câu hỏi gốc #${q.id} / 45
+                    </span>
+                  </div>
+
+                  ${
+                    state.wrongIds.includes(q.id)
+                      ? `<span class="px-2.5 py-1 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-[11px] font-bold">
+                          Cần lưu ý
+                         </span>`
+                      : ''
+                  }
+                </div>
+
+                <!-- Nội dung câu hỏi -->
+                <h2 class="font-display text-lg sm:text-xl font-bold text-slate-900 leading-relaxed mb-6">
+                  ${q.question}
+                </h2>
+
+                <!-- Danh sách 4 lựa chọn a, b, c, d -->
+                <div class="space-y-3">
+                  ${optionKeys
+                    .map((optKey) => {
+                      const optText = q.options[optKey];
+                      const isSelected = isAnswered && currentAnswer.selectedOption === optKey;
+                      const isRightOption = optKey === q.answer;
+
+                      let cardStyle =
+                        'bg-slate-50/80 hover:bg-indigo-50/70 border-slate-200 hover:border-brand-400 text-slate-800 cursor-pointer';
+                      let badgeStyle =
+                        'bg-white text-slate-700 border-slate-300 group-hover:border-brand-500 group-hover:text-brand-700';
+                      let statusIcon = '';
+
+                      if (isAnswered) {
+                        if (isRightOption) {
+                          cardStyle =
+                            'bg-emerald-50 border-emerald-500 text-emerald-950 ring-2 ring-emerald-500/20 cursor-default';
+                          badgeStyle = 'bg-emerald-600 text-white border-emerald-600';
+                          statusIcon = `
+                            <span class="shrink-0 w-6 h-6 rounded-full bg-emerald-600 text-white flex items-center justify-center text-xs font-bold">
+                              ✓
+                            </span>
+                          `;
+                        } else if (isSelected && !isRightOption) {
+                          cardStyle =
+                            'bg-rose-50 border-rose-500 text-rose-950 ring-2 ring-rose-500/20 cursor-default';
+                          badgeStyle = 'bg-rose-600 text-white border-rose-600';
+                          statusIcon = `
+                            <span class="shrink-0 w-6 h-6 rounded-full bg-rose-600 text-white flex items-center justify-center text-xs font-bold">
+                              ✕
+                            </span>
+                          `;
+                        } else {
+                          cardStyle =
+                            'bg-slate-50/50 border-slate-200/70 text-slate-400 opacity-75 cursor-default';
+                          badgeStyle = 'bg-slate-100 text-slate-400 border-slate-200';
+                        }
+                      }
+
+                      return `
+                        <button
+                          type="button"
+                          ${isAnswered ? 'disabled' : `onclick="selectOption('${optKey}')"`}
+                          class="group w-full text-left p-4 rounded-2xl border-2 transition-all duration-150 flex items-start sm:items-center justify-between gap-3.5 ${cardStyle}"
+                        >
+                          <div class="flex items-start sm:items-center gap-3.5 min-w-0">
+                            <span class="w-8 h-8 rounded-xl border font-bold text-sm uppercase flex items-center justify-center shrink-0 transition-colors ${badgeStyle}">
+                              ${optKey}
+                            </span>
+                            <span class="text-sm sm:text-[15px] font-medium leading-snug">
+                              ${optText}
+                            </span>
+                          </div>
+                          ${statusIcon}
+                        </button>
+                      `;
+                    })
+                    .join('')}
+                </div>
+
+                <!-- Khung phản hồi & giải thích chi tiết ngay sau khi chọn đáp án -->
+                ${
+                  isAnswered
+                    ? `
+                      <div class="mt-6 rounded-2xl border p-5 animate-fade-up ${
+                        currentAnswer.isCorrect
+                          ? 'bg-emerald-50/80 border-emerald-200'
+                          : 'bg-rose-50/80 border-rose-200'
+                      }">
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+                          <div class="flex items-center gap-2">
+                            <span class="text-lg">${currentAnswer.isCorrect ? '🎉' : '💡'}</span>
+                            <span class="font-display font-bold text-base ${
+                              currentAnswer.isCorrect ? 'text-emerald-900' : 'text-rose-900'
+                            }">
+                              ${
+                                currentAnswer.isCorrect
+                                  ? `Chính xác! +${currentAnswer.pointsEarned} điểm`
+                                  : `Chưa chính xác — Đáp án đúng là: ${q.answer.toUpperCase()}`
+                              }
+                            </span>
+                          </div>
+
+                          ${
+                            currentAnswer.isCorrect
+                              ? `<div class="flex items-center gap-1.5 text-[11px] font-bold text-emerald-800 flex-wrap">
+                                  <span class="px-2 py-0.5 rounded-md bg-white/80 border border-emerald-200">Cơ bản +${currentAnswer.basePoints}</span>
+                                  ${currentAnswer.streakBonus > 0 ? `<span class="px-2 py-0.5 rounded-md bg-amber-100 text-amber-800 border border-amber-200">Streak +${currentAnswer.streakBonus}</span>` : ''}
+                                  ${currentAnswer.speedBonus > 0 ? `<span class="px-2 py-0.5 rounded-md bg-teal-100 text-teal-800 border border-teal-200">Tốc độ +${currentAnswer.speedBonus} (${currentAnswer.timeSpentSec}s)</span>` : ''}
+                                 </div>`
+                              : `<span class="text-xs font-semibold text-rose-700">Đáp án đúng: ${q.answer}. ${q.options[q.answer]}</span>`
+                          }
+                        </div>
+
+                        <div class="text-sm text-slate-700 leading-relaxed bg-white/80 rounded-xl p-3.5 border border-white">
+                          <span class="font-bold text-slate-900">Giải thích chi tiết: </span>
+                          ${q.explanation}
+                        </div>
+                      </div>
+                    `
+                    : `
+                      <div class="mt-5 text-xs text-slate-500 flex items-center justify-between">
+                        <span>Hãy chọn một phương án (a, b, c hoặc d) để xem giải thích chi tiết.</span>
+                      </div>
+                    `
+                }
+
+                <!-- Thanh nút điều hướng câu trước / câu tiếp theo / xem kết quả -->
+                <div class="mt-7 pt-5 border-t border-slate-100 flex items-center justify-between gap-3">
+                  <button
+                    type="button"
+                    onclick="prevQuestion()"
+                    ${state.currentIndex === 0 ? 'disabled' : ''}
+                    class="px-4 py-2.5 rounded-xl border border-slate-200 text-xs sm:text-sm font-semibold text-slate-700 hover:bg-slate-50 disabled:opacity-40 disabled:pointer-events-none transition-colors flex items-center gap-1.5"
+                  >
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+                    </svg>
+                    <span>Câu trước</span>
+                  </button>
+
+                  <div class="flex items-center gap-2.5">
+                    ${
+                      isAnswered
+                        ? `<button
+                            type="button"
+                            onclick="nextQuestion()"
+                            class="px-5 py-3 rounded-2xl bg-brand-600 hover:bg-brand-700 active:scale-[0.99] text-white text-xs sm:text-sm font-bold shadow-md shadow-brand-600/20 transition-all flex items-center gap-2"
+                          >
+                            <span>${state.currentIndex < total - 1 ? 'Câu tiếp theo (Enter)' : 'Xem tổng kết (Enter)'}</span>
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                              <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+                            </svg>
+                           </button>`
+                        : `<button
+                            type="button"
+                            onclick="nextQuestion()"
+                            ${state.currentIndex >= total - 1 ? 'disabled' : ''}
+                            class="px-4 py-2.5 rounded-xl border border-slate-200 hover:bg-slate-50 text-xs sm:text-sm font-semibold text-slate-600 disabled:opacity-40 disabled:pointer-events-none transition-colors"
+                          >
+                            Bỏ qua
+                          </button>`
+                    }
+                  </div>
+                </div>
+              </article>
+            </div>
+
+            <!-- Cột phải: Bảng điều hướng nhanh trên màn hình lớn -->
+            <div class="hidden lg:block lg:col-span-4">
+              ${renderQuestionNavigator()}
+            </div>
+          </div>
+        </main>
+      `;
+    }
+
+    function renderSummaryScreen() {
+      const total = state.questions.length;
+      const answerList = Object.values(state.answers);
+      const correctCount = answerList.filter((a) => a.isCorrect).length;
+      const wrongCount = answerList.filter((a) => !a.isCorrect).length;
+      const accuracy = total > 0 ? Math.round((correctCount / total) * 100) : 0;
+      const rank = getRankInfo(accuracy);
+
+      // Lọc danh sách câu hỏi để xem lại theo bộ lọc tab
+      const filteredQuestions = state.questions.filter((q) => {
+        const ans = state.answers[q.id];
+        if (state.summaryFilter === 'correct') return ans && ans.isCorrect;
+        if (state.summaryFilter === 'wrong') return !ans || !ans.isCorrect;
+        return true;
+      });
+
+      return `
+        <main class="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 py-8 sm:py-10 animate-fade-up">
+          <!-- Thẻ vinh danh danh hiệu & tổng kết điểm -->
+          <section class="bg-white rounded-3xl border border-slate-200/80 shadow-card overflow-hidden mb-8">
+            <div class="bg-gradient-to-r ${rank.colorClass} p-6 sm:p-8">
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div>
+                  <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/20 backdrop-blur-sm text-xs font-bold mb-3">
+                    <span>${getModeLabel(state.mode)}</span>
+                  </div>
+                  <div class="flex items-center gap-3">
+                    <span class="text-4xl">${rank.badge}</span>
+                    <div>
+                      <div class="text-xs uppercase tracking-wider font-bold opacity-85">Danh hiệu đạt được</div>
+                      <h1 class="font-display text-2xl sm:text-3xl font-extrabold">${rank.title}</h1>
+                    </div>
+                  </div>
+                  <p class="text-sm sm:text-base opacity-95 mt-2.5 max-w-2xl">
+                    ${rank.desc}
+                  </p>
+                </div>
+
+                <div class="bg-white/15 backdrop-blur-md rounded-2xl p-4 sm:p-5 text-center shrink-0 min-w-[140px]">
+                  <div class="text-xs font-bold uppercase tracking-wider opacity-85">Tỷ lệ chính xác</div>
+                  <div class="font-display text-4xl font-extrabold mt-1">${accuracy}%</div>
+                  <div class="text-xs font-semibold opacity-90 mt-0.5">${correctCount}/${total} câu đúng</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Các chỉ số chi tiết -->
+            <div class="p-6 sm:p-8">
+              <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 mb-7">
+                <div class="bg-indigo-50/70 border border-indigo-100 rounded-2xl p-4">
+                  <div class="text-xs font-semibold text-brand-700">Tổng điểm</div>
+                  <div class="font-display text-2xl font-extrabold text-slate-900 mt-1">${state.score}</div>
+                </div>
+                <div class="bg-amber-50/80 border border-amber-100 rounded-2xl p-4">
+                  <div class="text-xs font-semibold text-amber-800">Chuỗi thắng cao nhất</div>
+                  <div class="font-display text-2xl font-extrabold text-amber-900 mt-1">🔥 ${state.bestStreak}</div>
+                </div>
+                <div class="bg-emerald-50/80 border border-emerald-100 rounded-2xl p-4">
+                  <div class="text-xs font-semibold text-emerald-700">Số câu đúng / sai</div>
+                  <div class="font-display text-2xl font-extrabold text-slate-900 mt-1">
+                    <span class="text-emerald-600">${correctCount}</span>
+                    <span class="text-slate-400 text-base">/</span>
+                    <span class="text-rose-600">${wrongCount}</span>
+                  </div>
+                </div>
+                <div class="bg-teal-50/80 border border-teal-100 rounded-2xl p-4">
+                  <div class="text-xs font-semibold text-accent-600">Thời gian làm bài</div>
+                  <div class="font-display text-2xl font-extrabold text-slate-900 mt-1 font-mono">
+                    ${state.timerEnabled ? formatTime(state.elapsedSeconds) : 'Tắt giờ'}
+                  </div>
+                </div>
+              </div>
+
+              <!-- Các nút hành động sau lượt chơi -->
+              <div class="flex flex-wrap items-center gap-3">
+                <button
+                  type="button"
+                  onclick="startGame('${state.mode}')"
+                  class="px-5 py-3.5 rounded-2xl bg-brand-600 hover:bg-brand-700 active:scale-[0.99] text-white text-sm font-bold shadow-md shadow-brand-600/20 transition-all flex items-center gap-2"
+                >
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+                  </svg>
+                  <span>Chơi lại ngay</span>
+                </button>
+
+                ${
+                  state.wrongIds.length > 0
+                    ? `<button
+                        type="button"
+                        onclick="startGame('review_wrong')"
+                        class="px-5 py-3.5 rounded-2xl bg-rose-600 hover:bg-rose-700 active:scale-[0.99] text-white text-sm font-bold shadow-md shadow-rose-600/20 transition-all flex items-center gap-2"
+                      >
+                        <span>🎯 Ôn tập ${state.wrongIds.length} câu sai</span>
+                      </button>`
+                    : ''
+                }
+
+                <button
+                  type="button"
+                  onclick="goToHome()"
+                  class="px-5 py-3.5 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-sm font-bold transition-colors"
+                >
+                  Đổi chế độ chơi
+                </button>
+              </div>
+            </div>
+          </section>
+
+          <!-- Danh sách chi tiết các câu đã làm để xem lại giải thích -->
+          <section class="bg-white rounded-3xl border border-slate-200/80 shadow-card p-6 sm:p-8">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+              <div>
+                <h2 class="font-display text-lg sm:text-xl font-bold text-slate-900">
+                  Xem lại đáp án &amp; giải thích chi tiết
+                </h2>
+                <p class="text-xs sm:text-sm text-slate-500 mt-0.5">
+                  Rà soát lại từng câu hỏi và lời giải thích để khắc sâu kiến thức.
+                </p>
+              </div>
+
+              <!-- Bộ lọc xem lại -->
+              <div class="inline-flex rounded-2xl bg-slate-100 p-1 self-start">
+                <button
+                  type="button"
+                  onclick="state.summaryFilter = 'all'; render();"
+                  class="px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all ${
+                    state.summaryFilter === 'all' ? 'bg-white text-slate-900 shadow-sm' : 'text-slate-600 hover:text-slate-900'
+                  }"
+                >
+                  Tất cả (${total})
+                </button>
+                <button
+                  type="button"
+                  onclick="state.summaryFilter = 'correct'; render();"
+                  class="px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all ${
+                    state.summaryFilter === 'correct' ? 'bg-white text-emerald-700 shadow-sm' : 'text-slate-600 hover:text-emerald-700'
+                  }"
+                >
+                  Đúng (${correctCount})
+                </button>
+                <button
+                  type="button"
+                  onclick="state.summaryFilter = 'wrong'; render();"
+                  class="px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all ${
+                    state.summaryFilter === 'wrong' ? 'bg-white text-rose-700 shadow-sm' : 'text-slate-600 hover:text-rose-700'
+                  }"
+                >
+                  Chưa đúng / Chưa làm (${total - correctCount})
+                </button>
+              </div>
+            </div>
+
+            ${
+              filteredQuestions.length === 0
+                ? `<div class="text-center py-10 px-4 rounded-2xl bg-slate-50 border border-slate-200/70 text-slate-500 text-sm">
+                    Không có câu hỏi nào thuộc bộ lọc hiện tại.
+                   </div>`
+                : `<div class="space-y-4">
+                    ${filteredQuestions
+                      .map((q) => {
+                        const originalIndex = state.questions.findIndex((item) => item.id === q.id);
+                        const ans = state.answers[q.id];
+                        const isCorrect = ans && ans.isCorrect;
+                        const userChoice = ans ? ans.selectedOption : null;
+
+                        return `
+                          <div class="rounded-2xl border p-5 ${
+                            isCorrect
+                              ? 'bg-emerald-50/35 border-emerald-200/90'
+                              : 'bg-rose-50/35 border-rose-200/90'
+                          }">
+                            <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+                              <div class="flex items-center gap-2">
+                                <span class="px-2.5 py-1 rounded-lg bg-slate-900 text-white text-xs font-bold">
+                                  Câu ${originalIndex + 1} (#${q.id})
+                                </span>
+                                <span class="px-2.5 py-1 rounded-lg text-xs font-bold ${
+                                  isCorrect
+                                    ? 'bg-emerald-100 text-emerald-800'
+                                    : 'bg-rose-100 text-rose-800'
+                                }">
+                                  ${
+                                    isCorrect
+                                      ? `✓ Đúng (+${ans.pointsEarned} điểm)`
+                                      : userChoice
+                                        ? `✕ Bạn chọn (${userChoice})`
+                                        : '— Chưa trả lời'
+                                  }
+                                </span>
+                              </div>
+                              <span class="text-xs font-bold text-emerald-800 bg-emerald-100/80 px-2.5 py-1 rounded-lg">
+                                Đáp án đúng: ${q.answer.toUpperCase()}
+                              </span>
+                            </div>
+
+                            <p class="font-semibold text-slate-900 text-sm sm:text-base mb-3">
+                              ${q.question}
+                            </p>
+
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs sm:text-sm mb-3">
+                              ${['a', 'b', 'c', 'd']
+                                .map((k) => {
+                                  const isRight = k === q.answer;
+                                  const isUserPick = k === userChoice;
+                                  let rowStyle = 'bg-white/80 border-slate-200/80 text-slate-600';
+                                  if (isRight) {
+                                    rowStyle = 'bg-emerald-100/80 border-emerald-400 text-emerald-950 font-semibold';
+                                  } else if (isUserPick && !isRight) {
+                                    rowStyle = 'bg-rose-100/80 border-rose-400 text-rose-950 font-medium';
+                                  }
+                                  return `
+                                    <div class="p-2.5 rounded-xl border flex items-start gap-2 ${rowStyle}">
+                                      <span class="uppercase font-extrabold shrink-0">${k}.</span>
+                                      <span>${q.options[k]}</span>
+                                    </div>
+                                  `;
+                                })
+                                .join('')}
+                            </div>
+
+                            <div class="text-xs sm:text-sm text-slate-700 bg-white rounded-xl p-3.5 border border-slate-200/70 leading-relaxed">
+                              <span class="font-bold text-brand-700">Giải thích: </span>
+                              ${q.explanation}
+                            </div>
+                          </div>
+                        `;
+                      })
+                      .join('')}
+                   </div>`
+            }
+          </section>
+        </main>
+      `;
+    }
+
+    function renderFooter() {
+      return `
+        <footer class="border-t border-slate-200/80 bg-white/70 backdrop-blur-sm py-5 px-4 sm:px-6 mt-auto">
+          <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
+            <div>
+              <span class="font-semibold text-slate-700">Giải Mã Tâm Lý &amp; Giáo Dục Học</span> • Tích hợp đầy đủ 45 câu hỏi trắc nghiệm.
+            </div>
+            <div>
+              Thiết kế tương tác hỗ trợ ôn luyện và giảng dạy.
+            </div>
+          </div>
+        </footer>
+      `;
+    }
+
+    /**
+     * =========================================================================
+     * HÀM RENDER TỔNG HỢP
+     * =========================================================================
+     */
+    function render() {
+      const appEl = document.getElementById('app');
+      if (!appEl) return;
+
+      let screenHtml = '';
+      if (state.screen === 'home') {
+        screenHtml = renderHomeScreen();
+      } else if (state.screen === 'play') {
+        screenHtml = renderPlayScreen();
+      } else if (state.screen === 'summary') {
+        screenHtml = renderSummaryScreen();
+      }
+
+      appEl.innerHTML = `
+        ${renderTopBar()}
+        ${screenHtml}
+        ${renderFooter()}
+      `;
+    }
+
+    // Khởi chạy ứng dụng khi tải trang hoàn tất
+    window.addEventListener('DOMContentLoaded', () => {
+      render();
+    });
+  </script>
+</body>
+</html>
